@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/*
+    Enables Tailwind's `dark:` utilities by checking
+    for the `.dark` class on the `<html>` element.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
