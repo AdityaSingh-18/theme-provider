@@ -1,75 +1,27 @@
-# React + TypeScript + Vite
+# React Theme Provider 🌓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple dark mode toggle for React and Tailwind CSS. This is a lightweight theme provider that saves user preferences to localStorage and switches between light and dark modes seamlessly.
 
-Currently, two official plugins are available:
+## What does it do?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+It gives you an easy way to add a theme toggle to your React app. Users can switch between light and dark mode, and their preference is remembered the next time they visit. Built with React's Context API, so no external dependencies needed.
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Works with Tailwind CSS** - Uses the native `dark:` utilities from Tailwind
+- **Saves user preference** - Remembers what theme the user picked using localStorage
+- **React Context** - Built on React's Context API, so it's performant and simple
+- **TypeScript ready** - Fully typed if you want to use it
+- **No dependencies** - Just React, nothing else
 
-## Expanding the ESLint configuration
+## How to set it up
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+You'll need to create a ThemeProvider component that manages your theme state. Wrap your app with it, add a small CSS line to enable Tailwind's dark mode utilities, and then use the `useTheme` hook anywhere you need to access or change the theme.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The provider watches for theme changes, adds or removes the `dark` class on your HTML element, and saves the preference to localStorage. Pretty straightforward.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Using it
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Once it's set up, you can use the `useTheme` hook to toggle between themes. You can also use Tailwind's `dark:` prefix on any element to style it differently when dark mode is active.
 
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+It's designed to be minimal and get out of your way. Everything you need is just the hook and some class names on your elements.
